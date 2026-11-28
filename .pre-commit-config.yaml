@@ -1,0 +1,165 @@
+---
+# Pre-commit configuration of the Budgetanalyse module.
+# Inspired by the configuration of Dolibarr and of dolibarr-community-modules, adapted to a repository
+# that contains one module at its root.
+#
+# Install once:   pre-commit install
+# Run on all:     pre-commit run -a
+# Manual hooks:   pre-commit run -a --hook-stage=manual
+exclude: (?x)^( vendor/.* |(\.(?!github/workflows)[^/]*/.*))$
+repos:
+  # Several miscellaneous checks and fix (on yaml files, end of files fix)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # This hook tests the name of the branch and return an error if the name is
+      #  'main', 'develop' or an official version 'x.y'
+      # You can skip this:
+      #  - Permanently:
+      #      export SKIP=no-commit-to-branch   # In your .bashrc or session.
+      #  - Only this for one commit:
+      #      SKIP=no-commit-to-branch git commit -a -m "My message"
+      - id: no-commit-to-branch
+        args: [--branch, main, --branch, develop, --pattern, ^\d+\.\d+$]
+      # This checks that xml files are correct
+      - id: check-xml
+      # This checks that yaml files are correct
+      - id: check-yaml
+        args: [--unsafe]
+      # This checks that json files are correct
+      - id: check-json
+      # Fixes Fix files that have DOS end of line endings
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      # Remove trailing whitespace
+      - id: trailing-whitespace
+        exclude_types: [markdown]
+      # Fix the end of file
+      - id: end-of-file-fixer
+      # Check that there are no completely merged file conflicts
+      - id: check-merge-conflict
+        stages: [pre-rebase, pre-commit, pre-merge-commit]
+      # Check that files with shebangs have the executable bit set (in git)
+      - id: check-executables-have-shebangs
+      # Check that shell files are executables
+      - id: check-shebang-scripts-are-executable
+      # Fix the first UTF8 byte
+      - id: fix-byte-order-marker
+      # Check that there are no files that have are the same when uppercased (conflict on windows)
+      - id: check-case-conflict
+
+  # Gitleaks is a SAST tool for detecting and preventing hardcoded secrets like passwords, api keys, and tokens in git repos
+  - repo: https://github.com/gitleaks/gitleaks.git
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  # Local checks
+  - repo: local
+    hooks:
+      # Each translation file must have the same keys as the en_US one (fr_FR is maintained by hand)
+      - id: check-lang-keys
+        name: Check that all languages have the keys of en_US
+        files: ^langs/.*\.lang$
+        language: system
+        pass_filenames: false
+        entry: >-
+          bash -c 'ref=$(grep -oE "^[A-Za-z0-9_]+" langs/en_US/budgetanalyse.lang | sort -u);
+          err=0;
+          for f in langs/*/budgetanalyse.lang; do
+          [ "$f" = langs/en_US/budgetanalyse.lang ] && continue;
+          d=$(diff <(echo "$ref") <(grep -oE "^[A-Za-z0-9_]+" "$f" | sort -u)) || { echo "$f: keys missing (<) or not in en_US (>)"; echo "$d"; err=1; };
+          done;
+          exit $err'
+      # Each key must be defined once only into a translation file
+      - id: duplicate-lang-keys
+        name: Find duplicate language keys
+        files: ^langs/.*\.lang$
+        language: system
+        entry: >-
+          bash -c 'err=0;
+          for f in "$@"; do
+          d=$(grep -oE "^[A-Za-z0-9_]+" "$f" | sort | uniq -d);
+          [ -n "$d" ] && { echo "$f: $d"; err=1; };
+          done;
+          exit $err' --
+      # Run local script before commit if it exists
+      - id: local-precommit-script
+        name: Run local script before commit if it exists
+        language: system
+        entry: bash -c '[ ! -x local.sh ] || ./local.sh'
+        pass_filenames: false
+
+  # Check PHP syntax and coding style
+  - repo: https://github.com/mdeweerd/pre-commit-php
+    rev: v1.6.8
+    hooks:
+      - id: php-cbf
+        files: \.(php)$
+        args: [--standard=dev/setup/codesniffer/ruleset.xml]
+      - id: php-cs
+        files: \.(php)$
+        args:
+          [
+            --standard=dev/setup/codesniffer/ruleset.xml,
+            --report=emacs,
+            --severity=5,
+            --no-colors,
+          ]
+      - id: php-lint
+
+  # Check format of yaml files
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args:
+          - --no-warnings
+          - -d
+          - "{extends: relaxed, rules: {line-length: {max: 120}}}"
+
+  # Execute codespell to fix typo errors (setup of codespell into dev/tools/codespell/)
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.1
+    hooks:
+      - id: codespell
+        files: \.php$
+        args:
+          - -D
+          - "-"
+          - -D
+          - dev/tools/codespell/codespell-dict.txt
+          - -I
+          - dev/tools/codespell/codespell-ignore.txt
+          - -x
+          - dev/tools/codespell/codespell-lines-ignore.txt
+        additional_dependencies: [tomli]
+      - alias: codespell-lang-en_US
+        # Only for the source translation (other languages are not English)
+        id: codespell
+        files: ^langs/en_US/.*$
+        args:
+          - -D
+          - "-"
+          - -D
+          - dev/tools/codespell/codespell-dict.txt
+          - -I
+          - dev/tools/codespell/codespell-ignore.txt
+          - -x
+          - dev/tools/codespell/codespell-lines-ignore.txt
+
+  # Check some shell scripts
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        stages: [manual]  # To run: `pre-commit run -a --hook-stage=manual shellcheck`
+        args: [-W, "100"]
+
+  # Check sql file syntax
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.0.4
+    hooks:
+      - id: sqlfluff-lint
+        stages: [pre-commit, manual]  # manual needed for ci
+        args: [--config=dev/setup/sqlfluff/config]

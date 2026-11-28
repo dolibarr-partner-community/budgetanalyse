@@ -1,0 +1,11 @@
+# Configuration of sqlfluff for the SQL files of the module.
+# Based on dev/setup/sqlfluff/config of Dolibarr, completed for the style of the Dolibarr SQL files:
+# tabs for indentation (LT02), no space between a table name and its bracket (LT01),
+# long lines (LT05), keyword case (CP01), keywords on their own line (LT14), unqualified references (RF04).
+[sqlfluff]
+dialect = mysql
+max_line_length = 500
+exclude_rules = LT01,LT02,LT05,LT14,CP01,RF04
+
+[sqlfluff:indentation]
+indent_unit = tab
