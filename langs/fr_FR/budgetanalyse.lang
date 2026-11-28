@@ -1,0 +1,81 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleBudgetanalyseName'
+ModuleBudgetanalyseName = Analyse budgétaire
+# Module description 'ModuleBudgetanalyseDesc'
+ModuleBudgetanalyseDesc = Module d'analyse budgétaire - gérer des axes budgétaires et y affecter factures, commandes, propositions commerciales et notes de frais
+
+#
+# Admin page
+#
+BudgetanalyseSetup = Configuration du module Analyse budgétaire
+BudgetanalyseSettings = Paramètres
+
+
+#
+# About page
+#
+BudgetanalyseAboutTab = À propos
+BudgetanalyseAbout = À propos d'Analyse budgétaire
+BudgetanalyseAboutPage = Page à propos d'Analyse budgétaire
+
+#
+# Home page
+#
+BudgetanalyseArea = Espace Analyse budgétaire
+NumberOfAxes = Nombre d'axes actifs
+TotalBudget = Budget total (TTC)
+LatestBudgetAnalysisAxes = Les %s derniers axes d'analyse budgétaire
+
+#
+# Budget analysis axes
+#
+BudgetAnalysisAxis = Axe d'analyse budgétaire
+BudgetAnalysisAxes = Axes d'analyse budgétaire
+Axis = Axe
+NewBudgetAnalysisAxis = Nouvel axe d'analyse budgétaire
+ListBudgetAnalysisAxes = Liste des axes
+DeleteBudgetAnalysisAxis = Supprimer l'axe d'analyse budgétaire
+BudgetAmount = Montant du budget (TTC)
+Allocated = Affecté
+AllocatedAmount = Montant affecté (TTC)
+Remaining = Restant
+RemainingShort = restant
+Completion = Avancement
+BudgetanalyseDateStart = Date de début
+BudgetanalyseDateEnd = Date de fin
+OverAllocated = Dépassement
+BudgetAllocations = Affectations
+BudgetAnalysis = Analyse budgétaire
+ExistingBudgetAllocations = Affectations existantes
+AddBudgetAllocation = Ajouter une affectation
+BudgetAllocationAdded = Affectation ajoutée
+BudgetAllocationDeleted = Affectation supprimée
+DeleteBudgetAllocation = Supprimer l'affectation
+NoBudgetAllocation = Aucune affectation pour le moment
+NoRightToAddAllocation = Vous n'avez pas le droit d'ajouter des affectations
+TotalAllocated = Total affecté
+TotalNotAllocated = Non affecté
+BudgetanalyseTotalTTC = Total TTC
+ErrorAllocationExceedsObjectTTC = Affectation refusée : le total affecté (%s) dépasserait le total TTC de l'objet (%s). Déjà affecté : %s
+ObjectDate = Date de l'objet
+BudgetanalyseSupplierInvoice = Facture fournisseur
+BudgetanalyseElement = Élément
+BudgetanalyseElementType = Type d'élément
+BudgetanalyseElementId = ID de l'élément
+BudgetanalyseCustomerOrder = Commande client
+BudgetanalyseSupplierOrder = Commande fournisseur
+BudgetanalyseProposal = Proposition commerciale
+BudgetanalyseInvoice = Facture client
+BudgetanalyseExpenseReport = Note de frais
+ErrorAxisNotEnabled = L'axe sélectionné n'est pas actif
+ErrorObjectDateOutOfAxisRange = La date de l'objet (%s) est en dehors de la période de l'axe (du %s au %s)
+NoAxisAvailableForObjectDate = Aucun axe d'analyse disponible pour la date de l'objet %s
+ErrorDateEndBeforeDateStart = La date de fin doit être postérieure à la date de début
+ErrorFieldMustBePositive = Le champ %s doit être un montant positif
+ErrorAxisHasAllocations = L'axe %s ne peut pas être supprimé car il a encore %s affectation(s) budgétaire(s)
+WarningOverAllocation = Attention : affecter %s sur l'axe %s dépassera le budget restant de %s

@@ -1,0 +1,81 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleBudgetanalyseName'
+ModuleBudgetanalyseName = Budget Analysis
+# Module description 'ModuleBudgetanalyseDesc'
+ModuleBudgetanalyseDesc = Budget analysis module - manage budget axes and allocate invoices, orders, proposals and expense reports to them
+
+#
+# Admin page
+#
+BudgetanalyseSetup = Budget Analysis setup
+BudgetanalyseSettings = Settings
+
+
+#
+# About page
+#
+BudgetanalyseAboutTab = About
+BudgetanalyseAbout = About Budget Analysis
+BudgetanalyseAboutPage = Budget Analysis about page
+
+#
+# Home page
+#
+BudgetanalyseArea = Budget Analysis home
+NumberOfAxes = Number of enabled axes
+TotalBudget = Total budget (incl. tax)
+LatestBudgetAnalysisAxes = Latest %s budget analysis axes
+
+#
+# Budget analysis axes
+#
+BudgetAnalysisAxis = Budget analysis axis
+BudgetAnalysisAxes = Budget analysis axes
+Axis = Axis
+NewBudgetAnalysisAxis = New budget analysis axis
+ListBudgetAnalysisAxes = List of axes
+DeleteBudgetAnalysisAxis = Delete budget analysis axis
+BudgetAmount = Budget amount (incl. tax)
+Allocated = Allocated
+AllocatedAmount = Allocated amount (incl. tax)
+Remaining = Remaining
+RemainingShort = remaining
+Completion = Completion
+BudgetanalyseDateStart = Start date
+BudgetanalyseDateEnd = End date
+OverAllocated = Over-allocated
+BudgetAllocations = Allocations
+BudgetAnalysis = Budget analysis
+ExistingBudgetAllocations = Existing allocations
+AddBudgetAllocation = Add an allocation
+BudgetAllocationAdded = Allocation added
+BudgetAllocationDeleted = Allocation deleted
+DeleteBudgetAllocation = Delete budget allocation
+NoBudgetAllocation = No allocation yet
+NoRightToAddAllocation = You do not have permission to add allocations
+TotalAllocated = Total allocated
+TotalNotAllocated = Not allocated
+BudgetanalyseTotalTTC = Total TTC
+ErrorAllocationExceedsObjectTTC = Allocation blocked: total allocated (%s) would exceed the object total TTC (%s). Already allocated: %s
+ObjectDate = Object date
+BudgetanalyseSupplierInvoice = Supplier invoice
+BudgetanalyseElement = Element
+BudgetanalyseElementType = Element type
+BudgetanalyseElementId = Element ID
+BudgetanalyseCustomerOrder = Customer order
+BudgetanalyseSupplierOrder = Supplier order
+BudgetanalyseProposal = Proposal
+BudgetanalyseInvoice = Customer invoice
+BudgetanalyseExpenseReport = Expense report
+ErrorAxisNotEnabled = The selected axis is not enabled
+ErrorObjectDateOutOfAxisRange = Object date (%s) is outside the axis date range (%s to %s)
+NoAxisAvailableForObjectDate = No analysis axis available for object date %s
+ErrorDateEndBeforeDateStart = End date must be after start date
+ErrorFieldMustBePositive = The field %s must be a positive amount
+ErrorAxisHasAllocations = The axis %s cannot be deleted because it still has %s budget allocation(s)
+WarningOverAllocation = Warning: allocating %s on axis %s will exceed the remaining budget of %s

@@ -1,0 +1,21 @@
+-- Copyright (C) 2026		SuperAdmin
+--
+-- This program is free software: you can redistribute it and/or modify
+-- it under the terms of the GNU General Public License as published by
+-- the Free Software Foundation, either version 3 of the License, or
+-- (at your option) any later version.
+--
+-- This program is distributed in the hope that it will be useful,
+-- but WITHOUT ANY WARRANTY; without even the implied warranty of
+-- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-- GNU General Public License for more details.
+--
+-- You should have received a copy of the GNU General Public License
+-- along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+-- Budgets and allocations are now amounts including tax (TTC).
+-- This file is run at each activation of the module: when the column is already renamed, the error "no such field" is ignored.
+-- VMYSQL4.3 ALTER TABLE llx_budgetanalyse_axis CHANGE COLUMN amount_ht amount_ttc DOUBLE(24,8) DEFAULT 0 NOT NULL;
+-- VPGSQL8.2 ALTER TABLE llx_budgetanalyse_axis RENAME COLUMN amount_ht TO amount_ttc;
+-- VMYSQL4.3 ALTER TABLE llx_budgetanalyse_allocation CHANGE COLUMN amount_ht amount_ttc DOUBLE(24,8) DEFAULT 0 NOT NULL;
+-- VPGSQL8.2 ALTER TABLE llx_budgetanalyse_allocation RENAME COLUMN amount_ht TO amount_ttc;
